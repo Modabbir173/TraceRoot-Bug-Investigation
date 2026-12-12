@@ -643,7 +643,10 @@ def analyze_evidence(
         "issue_id": issue.id,
         "evidence_id": evidence.id,
         "filename": evidence.original_filename,
-        **analyze_log(content),
+        **analyze_log(
+            content,
+            filename=evidence.original_filename,
+        ),
     }
 
     record = AnalysisRecord(

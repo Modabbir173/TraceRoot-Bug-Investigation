@@ -85,7 +85,12 @@ type AnalysisResult = {
     line_content?: string | null;
     match_type: string;
   }>;
-  skipped_files?: string[];
+  skipped_files?: Array<
+  string | {
+    file: string;
+    reason: string;
+  }
+>;
   limitations?: string;
 };
 
@@ -364,21 +369,39 @@ export default function IssueDetail() {
   }, [loadReports]);
 
   async function generateInvestigationReport() {
-    setGeneratingReport(true);
-    setReportActionError('');
-    try {
-      const report = await evidenceApi<InvestigationReport>(`/issues/${issueId}/reports`, {
-        method: 'POST',
-      });
-      await loadReports();
-      setSelectedReport(report);
-      notify('Investigation report generated successfully.');
-    } catch (error) {
-      setReportActionError(error instanceof Error ? error.message : 'Report generation failed.');
-    } finally {
-      setGeneratingReport(false);
-    }
+  setGeneratingReport(true);
+  setReportActionError('');
+
+  try {
+    console.log('[Report] Step 1: Starting generation');
+
+    const report = await evidenceApi<InvestigationReport>(
+      `/issues/${issueId}/reports`,
+      { method: 'POST' }
+    );
+
+    console.log('[Report] Step 2: Generation successful', report);
+
+    setSelectedReport(report);
+
+    console.log('[Report] Step 3: Loading report history');
+
+    await loadReports();
+
+    console.log('[Report] Step 4: Report history loaded');
+
+    notify('Investigation report generated successfully.');
+
+  } catch (error) {
+    console.error('[Report] Generation error:', error);
+
+    setReportActionError(
+      error instanceof Error ? error.message : 'Report generation failed.'
+    );
+  } finally {
+    setGeneratingReport(false);
   }
+}
 
   async function openReport(reportId: string) {
     setReportDetailLoading(true);
@@ -1044,12 +1067,49 @@ export default function IssueDetail() {
                     ))}
                   </div>
                 )}
-                {!!analysisResult.skipped_files?.length && (
-                  <details style={{ marginBottom: 10 }}>
-                    <summary className="form-label">Skipped files ({analysisResult.skipped_files.length})</summary>
-                    <ul style={{ paddingLeft: 20, fontSize: 13 }}>{analysisResult.skipped_files.map((file, index) => <li key={index}>{file}</li>)}</ul>
-                  </details>
-                )}
+
+{!!analysisResult.skipped_files?.length && (
+  <details style={{ marginBottom: 10 }}>
+    <summary className="form-label" style={{ cursor: 'pointer' }}>
+      Skipped files ({analysisResult.skipped_files.length})
+    </summary>
+
+    <div style={{ display: 'grid', gap: 8, marginTop: 10 }}>
+      {analysisResult.skipped_files.map((item, index) => {
+        const fileName =
+          typeof item === 'string' ? item : item.file;
+
+        const reason =
+          typeof item === 'string'
+            ? 'This file was skipped during analysis.'
+            : item.reason;
+
+        return (
+          <div
+            key={`${fileName}-${index}`}
+            style={{
+              padding: 10,
+              borderRadius: 8,
+              background: 'var(--surface-subtle, rgba(127,127,127,.07))',
+              border: '1px solid var(--border, #e5e7eb)',
+            }}
+          >
+            <div style={{ fontWeight: 650, fontSize: 13 }}>
+              {fileName}
+            </div>
+
+            <div
+              className="form-hint"
+              style={{ marginTop: 5 }}
+            >
+              Reason: {reason}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </details>
+)}
                 {analysisResult.limitations && (
                   <div className="form-hint" style={{ marginTop: 12, display: 'flex', gap: 7 }}>
                     <AlertTriangle size={14} /> <span>{analysisResult.limitations}</span>

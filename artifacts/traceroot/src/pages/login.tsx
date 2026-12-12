@@ -31,7 +31,6 @@ export default function Login() {
 
   return (
     <main className="auth-split-page">
-      {/* LEFT BRANDING PANEL */}
       <section className="auth-visual-panel">
         <div className="auth-visual-grid" />
         <div className="auth-glow auth-glow-one" />
@@ -41,21 +40,9 @@ export default function Login() {
           <Link href="/login" className="auth-brand">
             <div className="auth-logo">
               <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <path
-                  d="M24 3L43 14V34L24 45L5 34V14L24 3Z"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-                <path
-                  d="M15 15H33V20H27V34H21V20H15V15Z"
-                  fill="currentColor"
-                />
-                <path
-                  d="M29 27L35 33"
-                  stroke="#8B7CFF"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
+                <path d="M24 3L43 14V34L24 45L5 34V14L24 3Z" stroke="currentColor" strokeWidth="2" />
+                <path d="M15 15H33V20H27V34H21V20H15V15Z" fill="currentColor" />
+                <path d="M29 27L35 33" stroke="#8B7CFF" strokeWidth="3" strokeLinecap="round" />
               </svg>
             </div>
             <span>TraceRoot<span className="auth-brand-dot">.</span></span>
@@ -66,16 +53,14 @@ export default function Login() {
               <span className="auth-status-dot" />
               SOFTWARE INTELLIGENCE PLATFORM
             </span>
-
             <h1>
               Find the root.
               <br />
               <span>Fix the cause.</span>
             </h1>
-
             <p>
-              Investigate software failures, uncover hidden causes, and
-              bring clarity to complex debugging workflows.
+              Investigate software failures, uncover hidden causes, and bring
+              clarity to complex debugging workflows.
             </p>
           </div>
 
@@ -83,28 +68,18 @@ export default function Login() {
             <div className="auth-orbit auth-orbit-one" />
             <div className="auth-orbit auth-orbit-two" />
             <div className="auth-orbit auth-orbit-three" />
-
             <div className="auth-core">
               <div className="auth-core-inner">
                 <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path
-                    d="M24 5L40 14V34L24 43L8 34V14L24 5Z"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                  />
-                  <path
-                    d="M17 17H31V22H26V32H22V22H17V17Z"
-                    fill="currentColor"
-                  />
+                  <path d="M24 5L40 14V34L24 43L8 34V14L24 5Z" stroke="currentColor" strokeWidth="1.8" />
+                  <path d="M17 17H31V22H26V32H22V22H17V17Z" fill="currentColor" />
                 </svg>
               </div>
             </div>
-
             <span className="auth-node auth-node-one" />
             <span className="auth-node auth-node-two" />
             <span className="auth-node auth-node-three" />
             <span className="auth-node auth-node-four" />
-
             <div className="auth-floating-label auth-label-one">
               <span className="auth-mini-dot cyan" />
               SYSTEM ANALYSIS
@@ -122,21 +97,13 @@ export default function Login() {
         </div>
       </section>
 
-      {/* RIGHT LOGIN PANEL */}
       <section className="auth-form-panel">
         <div className="auth-form-wrapper">
           <div className="auth-mobile-brand">
             <div className="auth-logo">
               <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <path
-                  d="M24 3L43 14V34L24 45L5 34V14L24 3Z"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-                <path
-                  d="M15 15H33V20H27V34H21V20H15V15Z"
-                  fill="currentColor"
-                />
+                <path d="M24 3L43 14V34L24 45L5 34V14L24 3Z" stroke="currentColor" strokeWidth="2" />
+                <path d="M15 15H33V20H27V34H21V20H15V15Z" fill="currentColor" />
               </svg>
             </div>
             <span>TraceRoot<span className="auth-brand-dot">.</span></span>
@@ -151,9 +118,7 @@ export default function Login() {
           <div className="auth-form-card">
             <form onSubmit={handleSubmit}>
               <div className="form-field">
-                <label htmlFor="email" className="form-label">
-                  Email address
-                </label>
+                <label htmlFor="email" className="form-label">Email address</label>
                 <input
                   id="email"
                   type="email"
@@ -167,9 +132,7 @@ export default function Login() {
               </div>
 
               <div className="form-field">
-                <label htmlFor="password" className="form-label">
-                  Password
-                </label>
+                <label htmlFor="password" className="form-label">Password</label>
                 <input
                   id="password"
                   type="password"
@@ -182,10 +145,17 @@ export default function Login() {
                 />
               </div>
 
+              <div className="flex justify-end -mt-2">
+                <Link
+                  href="/forgot-password"
+                  className="text-sm font-semibold text-primary hover:underline"
+                >
+                  Forgot password?
+                </Link>
+              </div>
+
               {error && (
-                <p className="error-note" role="alert">
-                  {error}
-                </p>
+                <p className="error-note" role="alert">{error}</p>
               )}
 
               <button
@@ -204,7 +174,9 @@ export default function Login() {
 
             <p className="auth-register-prompt">
               Don't have an account?{' '}
-              <Link href="/register">Create an account <span>↗</span></Link>
+              <Link href="/register">
+                Create an account <span>↗</span>
+              </Link>
             </p>
           </div>
 

@@ -103,3 +103,21 @@ export function logout(): void {
 export function isAuthenticated(): boolean {
   return Boolean(localStorage.getItem(TOKEN_KEY));
 }
+export async function forgotPassword(email: string) {
+  return authRequest<{ message: string; reset_token?: string }>(
+    '/forgot-password',
+    'POST',
+    { email },
+  );
+}
+
+export async function resetPassword(
+  token: string,
+  new_password: string,
+) {
+  return authRequest<{ message: string }>(
+    '/reset-password',
+    'POST',
+    { token, new_password },
+  );
+}
